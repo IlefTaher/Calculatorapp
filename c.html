@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculatrice avec Historique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            transition: background 0.3s;
+        }
+    
+        .dark {
+            background: #333;
+            color: white;
+        }
+    
+        .calculator-popup {
+            display: none;
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 300px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+        }
+    
+        #screen {
+            background-color: black;
+            color: white;
+            padding: 10px;
+            font-size: 1.5em;
+            text-align: right;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+    
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+    
+        button {
+            padding: 10px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+    
+        /* Boutons bleus : chiffres 1 à 9 et opérateurs */
+        button[value="1"],
+        button[value="2"],
+        button[value="3"],
+        button[value="4"],
+        button[value="5"],
+        button[value="6"],
+        button[value="7"],
+        button[value="8"],
+        button[value="9"],
+        button[value="+"],
+        button[value="-"],
+        button[value="*"],
+        button[value="/"] {
+            background-color: blue;
+            color: white;
+        }
+    
+        #clearBtn {
+            background: red;
+            color: white;
+        }
+    
+        #history {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+    
+</head>
+<body>
+    
+<button id="openBtn">Ouvrir la calculatrice</button>
+<button id="themeBtn">Changer de thème</button>
+
+
+<div class="calculator-popup" id="calculatorPopup">
+    <div id="screen">0</div>
+    <div class="buttons">
+        <button value="7">7</button>
+        <button value="8">8</button>
+        <button value="9">9</button>
+        <button value="+">+</button>
+        <button value="4">4</button>
+        <button value="5">5</button>
+        <button value="6">6</button>
+        <button value="-">-</button>
+        <button value="1">1</button>
+        <button value="2">2</button>
+        <button value="3">3</button>
+        <button value="*">*</button>
+        <button value="0">0</button>
+        <button value=".">.</button>
+        <button id="clearBtn">C</button>
+        <button value="/">/</button>
+        <button id="calculateBtn" style="grid-column: span 4;">=</button>
+    </div>
+
+    <div id="history"></div>
+
+    <button id="toggleHistoryBtn">Cacher l'historique</button>
+</div>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
